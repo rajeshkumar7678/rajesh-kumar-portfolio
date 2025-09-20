@@ -282,7 +282,7 @@ const Footer = () => {
                   </svg>
                 </div>
                 <span className="text-muted-foreground text-sm">
-                  rajeshkumar@example.com
+                  mr.rajeshkumar7678@gmail.com
                 </span>
               </motion.div>
               <motion.div
@@ -300,7 +300,7 @@ const Footer = () => {
                   </svg>
                 </div>
                 <span className="text-muted-foreground text-sm">
-                  +91 12345 67890
+                  +91 7678215319
                 </span>
               </motion.div>
               <motion.div
@@ -319,7 +319,7 @@ const Footer = () => {
                   </svg>
                 </div>
                 <span className="text-muted-foreground text-sm">
-                  Mumbai, India
+                  New Delhi, India
                 </span>
               </motion.div>
             </motion.div>
