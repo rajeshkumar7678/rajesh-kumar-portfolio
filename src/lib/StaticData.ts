@@ -12,7 +12,7 @@ export const portfolioData = {
       linkedin: "https://www.linkedin.com/in/rajesh-kumar-99a67524b/",
       email: "mr.rajeshkumar7678@gmail.com",
     },
-    profileImage: "/profile-image-2.jpeg",
+    profileImage: "./profile-image-2.jpeg",
   },
   about: {
     title: "About Me",
