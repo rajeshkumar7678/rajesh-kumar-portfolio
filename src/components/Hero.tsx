@@ -371,7 +371,7 @@ const Hero = ({ data }: HeroProps) => {
                   transition={{ duration: 0.3 }}
                 >
                   <Image
-                    src={data.profileImage}
+                    src={`/profile-image-2.jpeg`}
                     alt={`${data.name} - ${data.title}`}
                     width={450}
                     height={450}
