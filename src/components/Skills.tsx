@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import Particles from "./magicui/particles";
 import { useTheme } from "next-themes";
@@ -78,9 +78,9 @@ const Skills = ({ data }: SkillsProps) => {
   };
 
   return (
-    <motion.section
+    <m.section
       id="skills"
-      className="relative w-full bg-muted/30 text-foreground py-20 px-6 md:px-40 overflow-hidden"
+      className="relative w-full bg-muted/30 text-foreground py-20 px-6 md:px-20 overflow-hidden"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -103,11 +103,12 @@ const Skills = ({ data }: SkillsProps) => {
 
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
+        <m.div
           className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"
           animate={floatingAnimation}
+          style={{ willChange: "transform" }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-20 right-10 w-80 h-80 bg-primary/5 rounded-full blur-3xl"
           animate={{
             y: [-8, 8, -8],
@@ -117,8 +118,9 @@ const Skills = ({ data }: SkillsProps) => {
               delay: 1.5,
             },
           }}
+          style={{ willChange: "transform" }}
         />
-        <motion.div
+        <m.div
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-radial from-primary/5 via-transparent to-transparent rounded-full"
           animate={{
             scale: [1, 1.05, 1],
@@ -128,47 +130,50 @@ const Skills = ({ data }: SkillsProps) => {
             duration: 6,
             repeat: Infinity,
           }}
+          style={{ willChange: "transform, opacity" }}
         />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Heading with enhanced styling */}
-        <motion.div variants={sectionVariants} className="mb-16 relative">
-          <motion.h2
+        <m.div variants={sectionVariants} className="mb-16 relative">
+          <m.h2
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-primary text-left"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
             {title}
-          </motion.h2>
-          <motion.div
+          </m.h2>
+          <m.div
             className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
+            style={{ willChange: "transform" }}
           />
-        </motion.div>
+        </m.div>
 
         <div className="space-y-20">
           {/* Technical Skills */}
-          <motion.div variants={sectionVariants} className="relative">
-            <motion.h3
+          <m.div variants={sectionVariants} className="relative">
+            <m.h3
               className="text-2xl md:text-3xl font-bold mb-10 text-left text-foreground"
               whileHover={{ scale: 1.02 }}
             >
               <span className="relative">
                 Technical Skills
-                <motion.div
+                <m.div
                   className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
+                  style={{ willChange: "transform" }}
                 />
               </span>
-            </motion.h3>
+            </m.h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
               {technical.map((skill, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   variants={itemVariants}
                   whileHover={{
@@ -185,31 +190,32 @@ const Skills = ({ data }: SkillsProps) => {
                       {skill}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* AI & Productivity Tools */}
           {ai && ai.length > 0 && (
-            <motion.div variants={sectionVariants} className="relative">
-              <motion.h3
+            <m.div variants={sectionVariants} className="relative">
+              <m.h3
                 className="text-2xl md:text-3xl font-bold mb-10 text-left text-foreground"
                 whileHover={{ scale: 1.02 }}
               >
                 <span className="relative">
                   AI & Productivity Tools
-                  <motion.div
+                  <m.div
                     className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
+                    style={{ willChange: "transform" }}
                   />
                 </span>
-              </motion.h3>
+              </m.h3>
               <div className="flex flex-wrap justify-start gap-6">
                 {ai.map((skill, index) => (
-                  <motion.div
+                  <m.div
                     key={index}
                     variants={itemVariants}
                     whileHover={{
@@ -221,31 +227,32 @@ const Skills = ({ data }: SkillsProps) => {
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <span className="relative z-10">{skill}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* Soft Skills */}
-          <motion.div variants={sectionVariants} className="relative">
-            <motion.h3
+          <m.div variants={sectionVariants} className="relative">
+            <m.h3
               className="text-2xl md:text-3xl font-bold mb-10 text-left text-foreground"
               whileHover={{ scale: 1.02 }}
             >
               <span className="relative">
                 Soft Skills
-                <motion.div
+                <m.div
                   className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
+                  style={{ willChange: "transform" }}
                 />
               </span>
-            </motion.h3>
+            </m.h3>
             <div className="flex flex-wrap justify-start gap-6">
               {soft.map((skill, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   variants={itemVariants}
                   whileHover={{
@@ -257,13 +264,13 @@ const Skills = ({ data }: SkillsProps) => {
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <span className="relative z-10">{skill}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

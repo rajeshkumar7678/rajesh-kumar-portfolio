@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import Particles from "./magicui/particles";
 import { useTheme } from "next-themes";
@@ -79,7 +79,7 @@ const Projects = ({ data }: ProjectsProps) => {
   };
 
   return (
-    <motion.section
+    <m.section
       id="projects"
       className="relative w-full bg-muted/30 text-foreground py-20 px-6 md:px-20 overflow-hidden"
       initial="hidden"
@@ -104,11 +104,12 @@ const Projects = ({ data }: ProjectsProps) => {
 
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
+        <m.div
           className="absolute top-24 left-16 w-72 h-72 bg-primary/6 rounded-full blur-3xl"
           animate={floatingAnimation}
+          style={{ willChange: "transform" }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-24 right-16 w-96 h-96 bg-primary/4 rounded-full blur-3xl"
           animate={{
             y: [-18, 12, -18],
@@ -120,8 +121,9 @@ const Projects = ({ data }: ProjectsProps) => {
               delay: 4,
             },
           }}
+          style={{ willChange: "transform" }}
         />
-        <motion.div
+        <m.div
           className="absolute top-1/3 right-1/4 w-64 h-64 bg-primary/7 rounded-full blur-2xl"
           animate={{
             scale: [1, 1.3, 1],
@@ -133,31 +135,33 @@ const Projects = ({ data }: ProjectsProps) => {
             repeat: Infinity,
             ease: "easeInOut" as const,
           }}
+          style={{ willChange: "transform, opacity, rotate" }}
         />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Enhanced Heading */}
-        <motion.div variants={sectionVariants} className="mb-16 relative">
-          <motion.h2
+        <m.div variants={sectionVariants} className="mb-16 relative">
+          <m.h2
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-primary text-left"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
             Projects
-          </motion.h2>
-          <motion.div
+          </m.h2>
+          <m.div
             className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
+            style={{ willChange: "transform" }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Projects Grid */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {data.map((project, index) => (
-            <motion.div
+            <m.div
               key={index}
               variants={itemVariants}
               whileHover={{
@@ -171,7 +175,7 @@ const Projects = ({ data }: ProjectsProps) => {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/3 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Project Number Badge */}
-              <motion.div
+              <m.div
                 className="absolute top-6 right-6 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-lg border border-primary/20"
                 initial={{ scale: 0, rotate: -180 }}
                 whileInView={{ scale: 1, rotate: 0 }}
@@ -180,12 +184,10 @@ const Projects = ({ data }: ProjectsProps) => {
                   type: "spring",
                   stiffness: 200,
                 }}
-              >
-                {index + 1}
-              </motion.div>
+              />
 
               {/* Decorative Corner Element */}
-              <motion.div
+              <m.div
                 className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-primary/20 to-transparent rounded-full blur-sm"
                 animate={{
                   scale: [1, 1.2, 1],
@@ -196,88 +198,89 @@ const Projects = ({ data }: ProjectsProps) => {
                   repeat: Infinity,
                   delay: index * 0.5,
                 }}
+                style={{ willChange: "transform, opacity" }}
               />
 
               <div className="relative z-10">
                 {/* Project Name */}
-                <motion.h3
+                <m.h3
                   className="text-2xl md:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300"
                   whileHover={{ x: 5 }}
                 >
                   {project.name}
-                </motion.h3>
+                </m.h3>
 
                 {/* Period */}
-                <motion.p
+                <m.p
                   className="text-sm text-muted-foreground mb-4 font-medium bg-secondary/50 px-3 py-1 rounded-full inline-block"
                   whileHover={{ scale: 1.05 }}
                 >
                   {project.period}
-                </motion.p>
+                </m.p>
 
                 {/* Description */}
-                <motion.p
+                <m.p
                   className="text-card-foreground mb-6 leading-relaxed text-lg group-hover:text-foreground transition-colors duration-300"
                   whileHover={{ x: 3 }}
                 >
                   {project.description}
-                </motion.p>
+                </m.p>
 
                 {/* Tech Stack */}
-                <motion.div className="mb-6">
-                  <motion.p
+                <m.div className="mb-6">
+                  <m.p
                     className="text-sm text-muted-foreground mb-2"
                     whileHover={{ x: 3 }}
                   >
                     <span className="font-bold text-primary text-base">
                       Tech Stack:
                     </span>
-                  </motion.p>
-                  <motion.div
+                  </m.p>
+                  <m.div
                     className="bg-primary/10 border border-primary/20 rounded-xl p-3"
                     whileHover={{ scale: 1.02 }}
                   >
                     <p className="text-primary font-semibold text-sm">
                       {project.techStack}
                     </p>
-                  </motion.div>
-                </motion.div>
+                  </m.div>
+                </m.div>
 
                 {/* Responsibilities */}
-                <motion.div>
-                  <motion.p
+                <m.div>
+                  <m.p
                     className="text-base font-bold text-foreground mb-4"
                     whileHover={{ x: 3 }}
                   >
                     Key Achievements:
-                  </motion.p>
-                  <motion.ul className="space-y-3">
+                  </m.p>
+                  <m.ul className="space-y-3">
                     {project.responsibilities.map((task, i) => (
-                      <motion.li
+                      <m.li
                         key={i}
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.2 + i * 0.1 + 0.6 }}
                         className="flex items-start text-card-foreground group-hover:text-foreground transition-colors duration-300"
                       >
-                        <motion.div
+                        <m.div
                           className="w-2 h-2 bg-primary rounded-full mt-2.5 mr-4 flex-shrink-0"
                           whileHover={{ scale: 1.5 }}
                         />
                         <span className="leading-relaxed">{task}</span>
-                      </motion.li>
+                      </m.li>
                     ))}
-                  </motion.ul>
-                </motion.div>
+                  </m.ul>
+                </m.div>
 
                 {/* Hover Glow Effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

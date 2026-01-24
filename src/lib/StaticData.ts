@@ -67,7 +67,7 @@ Outside of coding, I enjoy learning new technologies and keeping up with the evo
       "MVC",
       "Web API",
     ],
-    ai: ["ChatGPT", "Cursor AI", "AI-assisted Debugging"],
+    ai: ["ChatGPT", "Cursor AI", "AI-assisted Debugging", "Antigravity"],
     soft: [
       "Problem-Solving Mindset",
       "Communication Skill",
