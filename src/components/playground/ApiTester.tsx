@@ -69,32 +69,32 @@ const ApiTester = () => {
 
         {/* Response Area */}
         <div className="bg-background border border-border rounded-2xl flex flex-col overflow-hidden min-h-[300px]">
-            <div className="bg-muted/30 border-b border-border p-4 flex items-center justify-between">
+            <div className="bg-muted/30 border-b border-border p-3 md:p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <Database className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-bold text-foreground">Response</span>
+                    <Database className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+                    <span className="text-[11px] md:text-sm font-bold text-foreground">Response</span>
                 </div>
                 {status !== null && (
-                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase ${status >= 200 && status < 300 ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}`}>
-                        {status >= 200 && status < 300 ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                    <div className={`flex items-center gap-1 px-2 md:px-3 py-1 rounded-full text-[9px] md:text-[10px] font-bold uppercase ${status >= 200 && status < 300 ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}`}>
+                        {status >= 200 && status < 300 ? <CheckCircle2 className="w-2.5 h-2.5 md:w-3 md:h-3" /> : <XCircle className="w-2.5 h-2.5 md:w-3 md:h-3" />}
                         Status: {status}
                     </div>
                 )}
             </div>
-            <div className="flex-1 p-6 overflow-auto max-h-[400px]">
+            <div className="flex-1 p-4 md:p-6 overflow-auto max-h-[400px]">
                 {loading ? (
                     <div className="h-full flex flex-col items-center justify-center text-muted-foreground gap-3">
-                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                        <p className="text-sm font-medium animate-pulse">Fetching data...</p>
+                        <Loader2 className="w-6 h-6 md:w-8 md:h-8 animate-spin text-primary" />
+                        <p className="text-xs md:text-sm font-medium animate-pulse">Fetching data...</p>
                     </div>
                 ) : response ? (
-                    <pre className="font-mono text-[11px] text-foreground/80 leading-relaxed">
+                    <pre className="font-mono text-[10px] md:text-[11px] text-foreground/80 leading-relaxed whitespace-pre-wrap break-all">
                         {JSON.stringify(response, null, 2)}
                     </pre>
                 ) : (
                     <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-40 text-center">
-                        <Globe className="w-12 h-12 mb-4" />
-                        <p className="text-sm">Click SEND to see the API response</p>
+                        <Globe className="w-10 h-10 md:w-12 md:h-12 mb-4" />
+                        <p className="text-xs md:text-sm">Click SEND to see the API response</p>
                     </div>
                 )}
             </div>

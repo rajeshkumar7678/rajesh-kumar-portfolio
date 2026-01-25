@@ -30,7 +30,7 @@ const BoxShadowGenerator = () => {
   };
 
   return (
-    <div className="grid lg:grid-cols-2 gap-12">
+    <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
         <div className="space-y-8">
             <div className="grid gap-6">
                 <div className="space-y-2">
@@ -84,12 +84,12 @@ const BoxShadowGenerator = () => {
             </div>
         </div>
 
-        <div className="flex items-center justify-center bg-muted/20 rounded-3xl border border-dashed border-border min-h-[300px]">
+        <div className="flex items-center justify-center bg-muted/20 rounded-3xl border border-dashed border-border min-h-[250px] lg:min-h-[300px]">
             <div 
-                className="w-48 h-48 bg-card rounded-3xl border border-border flex items-center justify-center text-center p-6"
+                className="w-40 h-40 md:w-48 md:h-48 bg-card rounded-3xl border border-border flex items-center justify-center text-center p-6"
                 style={{ boxShadow: shadowString }}
             >
-                <span className="text-sm font-bold text-muted-foreground">Shadow Preview</span>
+                <span className="text-xs md:text-sm font-bold text-muted-foreground">Shadow Preview</span>
             </div>
         </div>
     </div>

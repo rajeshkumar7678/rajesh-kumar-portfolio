@@ -41,25 +41,25 @@ const HttpCheatSheet = () => {
         {filtered.map((item) => {
             const Icon = item.icon;
             return (
-                <div key={item.code} className="group relative bg-card border border-border rounded-2xl p-6 hover:border-primary/30 transition-all hover:shadow-lg">
-                    <div className="flex flex-col md:flex-row md:items-center gap-6">
-                        <div className={`w-16 h-16 ${item.bg} ${item.color} rounded-2xl flex flex-col items-center justify-center shrink-0`}>
-                            <span className="text-xl font-bold leading-none">{item.code}</span>
-                            <Icon className="w-4 h-4 mt-1" />
+                <div key={item.code} className="group relative bg-card border border-border rounded-2xl p-4 md:p-6 hover:border-primary/30 transition-all hover:shadow-lg">
+                    <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                        <div className={`w-14 h-14 md:w-16 md:h-16 ${item.bg} ${item.color} rounded-2xl flex flex-col items-center justify-center shrink-0`}>
+                            <span className="text-lg md:text-xl font-bold leading-none">{item.code}</span>
+                            <Icon className="w-3 h-3 md:w-4 md:h-4 mt-1" />
                         </div>
                         <div className="flex-1 space-y-1">
                             <div className="flex items-center gap-2">
-                                <h4 className="text-lg font-bold text-foreground">{item.title}</h4>
+                                <h4 className="text-base md:text-lg font-bold text-foreground">{item.title}</h4>
                                 <span className={`text-[10px] font-bold uppercase tracking-widest ${item.color} opacity-80`}>{item.type}</span>
                             </div>
-                            <p className="text-sm text-muted-foreground leading-relaxed italic">&quot;{item.desc}&quot;</p>
+                            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed italic">&quot;{item.desc}&quot;</p>
                         </div>
-                        <div className="md:w-1/3 p-4 bg-muted/30 rounded-xl">
+                        <div className="p-3 md:p-4 bg-muted/30 rounded-xl">
                             <h5 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
                                 <Info className="w-3 h-3" />
                                 Use Case
                             </h5>
-                            <p className="text-xs font-medium text-foreground/80">{item.useCase}</p>
+                            <p className="text-[11px] font-medium text-foreground/80">{item.useCase}</p>
                         </div>
                     </div>
                 </div>

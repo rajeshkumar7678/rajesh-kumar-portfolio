@@ -78,14 +78,14 @@ const CommitMessageGenerator = () => {
         </div>
       </div>
 
-      <div className="bg-muted/50 p-8 rounded-3xl border border-border space-y-6">
+      <div className="bg-muted/50 p-6 md:p-8 rounded-3xl border border-border space-y-6">
         <div className="flex items-center gap-2 mb-4">
             <GitCommit className="w-4 h-4 text-primary" />
             <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Git Commit Preview</span>
         </div>
         
         {subject ? (
-            <div className="bg-background border border-border p-6 rounded-2xl font-mono text-lg font-bold text-foreground">
+            <div className="bg-background border border-border p-4 md:p-6 rounded-2xl font-mono text-base md:text-lg font-bold text-foreground break-all">
                 {fullMessage}
             </div>
         ) : (
@@ -95,9 +95,9 @@ const CommitMessageGenerator = () => {
         <Button 
             onClick={handleCopy} 
             disabled={!subject}
-            className="w-full h-14 rounded-2xl text-lg font-bold gap-3 shadow-lg hover:shadow-primary/20 transition-all"
+            className="w-full h-12 md:h-14 rounded-2xl text-base md:text-lg font-bold gap-3 shadow-lg hover:shadow-primary/20 transition-all"
         >
-            {copied ? <Check className="w-6 h-6" /> : <Copy className="w-6 h-6" />}
+            {copied ? <Check className="w-5 h-5 md:w-6 md:h-6" /> : <Copy className="w-5 h-5 md:w-6 md:h-6" />}
             {copied ? "Copied!" : "Copy Commit Message"}
         </Button>
       </div>

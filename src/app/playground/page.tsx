@@ -20,9 +20,17 @@ import {
   HelpCircle,
   LayoutGrid,
   GitCommit,
-  Sparkles,
-  Zap
+  Zap,
+  ChevronDown
 } from "lucide-react";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 // Tool Components
 import ColorPaletteGenerator from "@/components/playground/ColorPaletteGenerator";
@@ -38,7 +46,6 @@ import HttpCheatSheet from "@/components/playground/HttpCheatSheet";
 import PxToRem from "@/components/playground/PxToRem";
 import CommitMessageGenerator from "@/components/playground/CommitMessageGenerator";
 import ComplexityVisualizer from "@/components/playground/ComplexityVisualizer";
-import CodeExplainer from "@/components/playground/CodeExplainer";
 
 const PlaygroundPage = () => {
   const [activeTool, setActiveTool] = useState("palette");
@@ -58,7 +65,6 @@ const PlaygroundPage = () => {
     { id: "timer", label: "Pomodoro++", icon: Timer, category: "productivity", component: PomodoroTimer, desc: "Focus timer with custom intervals." },
     { id: "commit", label: "Commit Gen", icon: GitCommit, category: "dev", component: CommitMessageGenerator, desc: "Draft clean git commit messages instantly." },
     { id: "complexity", label: "Big-O Visuals", icon: Zap, category: "dev", component: ComplexityVisualizer, desc: "Interactive complexity reference for algorithms." },
-    { id: "ai", label: "Code Explainer", icon: Sparkles, category: "productivity", component: CodeExplainer, desc: "AI-Lite pattern analysis for your code snippets." },
     { id: "note", label: "Scratchpad", icon: StickyNote, category: "productivity", component: DevScratchpad, desc: "Browser-saved notes for temporary snippets." },
     { id: "http", label: "HTTP Status", icon: HelpCircle, category: "dev", component: HttpCheatSheet, desc: "Interactive REST API status code reference." },
   ], []);
@@ -117,33 +123,33 @@ const PlaygroundPage = () => {
         />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-12">
         {/* Navigation */}
-        <div className="flex items-center justify-between mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8 md:mb-12">
             <Link 
                 href="/" 
-                className="group flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold"
+                className="group flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-sm md:text-base"
             >
-                <div className="w-10 h-10 rounded-xl bg-muted group-hover:bg-primary/10 flex items-center justify-center transition-colors">
-                    <ArrowLeft className="w-5 h-5" />
+                <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-muted group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+                    <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
                 </div>
                 Back to Portfolio
             </Link>
 
             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                    <LayoutGrid className="w-5 h-5 text-primary" />
+                <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                    <LayoutGrid className="w-4 h-4 md:w-5 md:h-5 text-primary" />
                 </div>
-                <h1 className="text-xl font-black uppercase tracking-tighter">Dev Playground</h1>
+                <h1 className="text-lg md:text-xl font-black uppercase tracking-tighter">Dev Playground</h1>
             </div>
         </div>
 
-        <div className="grid lg:grid-cols-[300px_1fr] gap-12 items-start">
-            {/* Sidebar */}
-            <aside className="space-y-8 sticky top-24">
-                <div className="space-y-2">
+        <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-12 items-start">
+            {/* Sidebar / Top Nav on Mobile */}
+            <aside className="space-y-6 lg:space-y-8 lg:sticky lg:top-24">
+                <div className="space-y-3">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-2">Categories</p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap lg:flex-wrap gap-2">
                         {["all", "design", "dev", "productivity"].map(cat => (
                             <button
                                 key={cat}
@@ -160,9 +166,11 @@ const PlaygroundPage = () => {
                     </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-2">Utilities</p>
-                    <nav className="grid gap-1 overflow-y-auto max-h-[60vh] pr-2 custom-scrollbar">
+                    
+                    {/* Desktop Utility Grid */}
+                    <nav className="hidden lg:grid gap-1 overflow-y-auto max-h-[60vh] pr-2 custom-scrollbar">
                         {filteredTools.map(tool => {
                             const Icon = tool.icon;
                             return (
@@ -185,28 +193,68 @@ const PlaygroundPage = () => {
                             );
                         })}
                     </nav>
+
+                    {/* Mobile Utility Dropdown */}
+                    <div className="lg:hidden w-full">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="w-full justify-between h-12 px-4 rounded-xl border-border bg-card hover:bg-muted group transition-all">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0">
+                                            <currentTool.icon className="w-4 h-4" />
+                                        </div>
+                                        <span className="font-bold text-sm">{currentTool.label}</span>
+                                    </div>
+                                    <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="start" className="w-[calc(100vw-2rem)] max-w-[350px] max-h-[60vh] overflow-y-auto rounded-2xl border-border bg-card p-2 shadow-2xl z-50">
+                                {filteredTools.map(tool => {
+                                    const Icon = tool.icon;
+                                    return (
+                                        <DropdownMenuItem
+                                            key={tool.id}
+                                            onClick={() => setActiveTool(tool.id)}
+                                            className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors outline-none ${
+                                                activeTool === tool.id 
+                                                ? "bg-primary/10 text-primary" 
+                                                : "text-muted-foreground hover:bg-muted hover:text-foreground focus:bg-muted"
+                                            }`}
+                                        >
+                                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                                                activeTool === tool.id ? "bg-primary text-primary-foreground" : "bg-muted"
+                                            }`}>
+                                                <Icon className="w-4 h-4" />
+                                            </div>
+                                            <span className="font-bold text-sm">{tool.label}</span>
+                                        </DropdownMenuItem>
+                                    );
+                                })}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
             </aside>
 
             {/* Main Area */}
-            <main className="min-h-[700px]">
+            <main className="min-h-[500px] lg:min-h-[700px]">
                 <m.div 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     key={activeTool}
-                    className="bg-card border border-border rounded-[2.5rem] shadow-2xl p-8 md:p-12"
+                    className="bg-card border border-border rounded-2xl md:rounded-3xl lg:rounded-[2.5rem] shadow-xl md:shadow-2xl p-4 sm:p-6 md:p-12"
                 >
-                    <header className="mb-12 border-b border-border pb-8">
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center text-primary">
+                    <header className="mb-8 lg:mb-12 border-b border-border pb-6 lg:pb-8">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                            <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center text-primary shrink-0">
                                 <currentTool.icon className="w-6 h-6" />
                             </div>
                             <div>
-                                <h2 className="text-2xl md:text-3xl font-black text-foreground">{currentTool.label}</h2>
-                                <p className="text-sm text-muted-foreground font-medium uppercase tracking-[0.2em]">{currentTool.category}</p>
+                                <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-foreground">{currentTool.label}</h2>
+                                <p className="text-[10px] md:text-sm text-muted-foreground font-medium uppercase tracking-[0.2em]">{currentTool.category}</p>
                             </div>
                         </div>
-                        <p className="text-muted-foreground text-lg italic">&quot;{currentTool.desc}&quot;</p>
+                        <p className="text-muted-foreground text-base md:text-lg italic leading-relaxed">&quot;{currentTool.desc}&quot;</p>
                     </header>
 
                     <div className="relative">

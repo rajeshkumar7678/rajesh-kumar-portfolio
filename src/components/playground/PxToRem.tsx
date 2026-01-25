@@ -19,7 +19,7 @@ const PxToRem = () => {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
           <label className="text-sm font-medium text-muted-foreground">Pixels (px)</label>
           <input
@@ -39,9 +39,9 @@ const PxToRem = () => {
           />
         </div>
       </div>
-      <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-        <span className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Result</span>
-        <div className="text-4xl font-bold text-foreground mb-4">
+      <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 md:p-6 flex flex-col items-center justify-center text-center">
+        <span className="text-xs md:text-sm text-primary font-bold uppercase tracking-wider mb-2">Result</span>
+        <div className="text-3xl md:text-4xl font-bold text-foreground mb-4">
           {rem % 1 === 0 ? rem : rem.toFixed(3)}rem
         </div>
         <Button onClick={handleCopy} variant="outline" className="rounded-full gap-2 transition-all">

@@ -34,18 +34,18 @@ const RegexTester = () => {
             <div className="flex-1 space-y-2">
                 <label className="text-sm font-medium text-muted-foreground ml-1">Pattern</label>
                 <div className="relative group">
-                    <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-primary transition-colors">
-                        <span className="font-mono text-lg">/</span>
+                    <div className="absolute inset-y-0 left-3 md:left-4 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-primary transition-colors">
+                        <span className="font-mono text-base md:text-lg">/</span>
                     </div>
                     <input 
                         type="text" 
                         value={regex} 
                         onChange={(e) => setRegex(e.target.value)}
                         placeholder="your-regex-here"
-                        className="w-full bg-background border border-border rounded-xl pl-8 pr-12 py-3 font-mono text-sm outline-none focus:border-primary transition-colors"
+                        className="w-full bg-background border border-border rounded-xl pl-7 md:pl-8 pr-10 md:pr-12 py-2.5 md:py-3 font-mono text-xs md:text-sm outline-none focus:border-primary transition-colors"
                     />
-                    <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-primary transition-colors">
-                        <span className="font-mono text-lg">/</span>
+                    <div className="absolute inset-y-0 right-3 md:right-4 flex items-center pointer-events-none text-muted-foreground group-focus-within:text-primary transition-colors">
+                        <span className="font-mono text-base md:text-lg">/</span>
                     </div>
                 </div>
             </div>

@@ -37,12 +37,12 @@ const DevScratchpad = () => {
   return (
     <div className="space-y-6">
       <div className="relative group">
-        <StickyNote className="absolute left-6 top-6 w-5 h-5 text-primary/30 group-focus-within:text-primary transition-colors" />
+        <StickyNote className="absolute left-4 md:left-6 top-4 md:top-6 w-5 h-5 text-primary/30 group-focus-within:text-primary transition-colors" />
         <textarea 
             value={content} 
             onChange={(e) => setContent(e.target.value)}
             placeholder="Type your ideas, temporary code snippets, or to-do's here... Saves in your browser!"
-            className="w-full min-h-[400px] bg-background border border-border rounded-3xl p-8 pl-14 font-mono text-sm outline-none focus:border-primary transition-all focus:shadow-[0_0_20px_rgba(45,212,191,0.05)] resize-none"
+            className="w-full min-h-[300px] md:min-h-[400px] bg-background border border-border rounded-3xl p-6 md:p-8 pl-12 md:pl-14 font-mono text-sm outline-none focus:border-primary transition-all focus:shadow-[0_0_20px_rgba(45,212,191,0.05)] resize-none"
         />
       </div>
 

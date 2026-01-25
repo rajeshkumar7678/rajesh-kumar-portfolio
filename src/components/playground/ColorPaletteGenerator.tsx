@@ -39,31 +39,31 @@ const ColorPaletteGenerator = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row items-center gap-6 bg-muted/30 p-6 rounded-[2rem] border border-border">
+    <div className="space-y-6 md:space-y-8">
+      <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6 bg-muted/30 p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] border border-border">
         <div className="relative group">
             <input 
                 type="color" 
                 value={baseColor}
                 onChange={(e) => setBaseColor(e.target.value)}
-                className="w-24 h-24 rounded-3xl cursor-pointer bg-transparent border-0 transition-transform group-hover:scale-105"
+                className="w-20 h-20 md:w-24 md:h-24 rounded-2xl md:rounded-3xl cursor-pointer bg-transparent border-0 transition-transform group-hover:scale-105"
             />
-            <div className="absolute inset-0 pointer-events-none rounded-3xl border-4 border-white/20" />
+            <div className="absolute inset-0 pointer-events-none rounded-2xl md:rounded-3xl border-4 border-white/20" />
         </div>
         
-        <div className="flex-1 space-y-4 text-center sm:text-left">
+        <div className="flex-1 space-y-3 md:space-y-4 text-center sm:text-left">
             <div>
-                <h4 className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-1">Base Color</h4>
-                <div className="text-3xl font-mono font-bold text-foreground">
+                <h4 className="text-[10px] md:text-sm font-bold text-muted-foreground uppercase tracking-widest mb-1">Base Color</h4>
+                <div className="text-2xl md:text-3xl font-mono font-bold text-foreground">
                     {baseColor.toUpperCase()}
                 </div>
             </div>
             <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                <Button variant="outline" size="sm" onClick={() => handleCopy(baseColor)} className="rounded-xl gap-2 font-mono">
+                <Button variant="outline" size="sm" onClick={() => handleCopy(baseColor)} className="h-8 md:h-9 rounded-lg md:rounded-xl gap-2 font-mono text-xs md:text-sm">
                     {copied === baseColor ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3" />}
                     Copy HEX
                 </Button>
-                <Button variant="outline" size="sm" onClick={randomColor} className="rounded-xl gap-2">
+                <Button variant="outline" size="sm" onClick={randomColor} className="h-8 md:h-9 rounded-lg md:rounded-xl gap-2 text-xs md:text-sm">
                     <RefreshCw className="w-3 h-3" />
                     Random
                 </Button>
@@ -71,7 +71,7 @@ const ColorPaletteGenerator = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3">
+      <div className="grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
         {shades.map((shade, idx) => (
             <button
                 key={idx}

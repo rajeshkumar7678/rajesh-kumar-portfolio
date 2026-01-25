@@ -86,7 +86,7 @@ const ComplexityVisualizer = () => {
       </div>
 
       <div className="grid lg:grid-cols-[1fr_300px] gap-8">
-        <div className="bg-muted/30 p-8 rounded-[2rem] border border-border flex flex-col justify-center">
+        <div className="bg-muted/30 p-6 md:p-8 rounded-3xl lg:rounded-[2.5rem] border border-border flex flex-col justify-center">
             <div className="mb-8">
                 <div className="flex items-center gap-3 mb-2">
                     <h3 className="text-2xl font-black">{current.name}</h3>
@@ -94,25 +94,25 @@ const ComplexityVisualizer = () => {
                         {current.time}
                     </span>
                 </div>
-                <p className="text-muted-foreground text-lg italic leading-relaxed">
+                <p className="text-muted-foreground text-sm md:text-lg italic leading-relaxed">
                     &quot;{current.desc}&quot;
                 </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-                <div className="bg-background border border-border p-4 rounded-2xl">
+            <div className="grid grid-cols-2 gap-3 md:gap-4">
+                <div className="bg-background border border-border p-3 md:p-4 rounded-xl md:rounded-2xl">
                     <div className="flex items-center gap-2 mb-2 text-muted-foreground">
                         <Clock className="w-4 h-4" />
                         <span className="text-[10px] font-bold uppercase tracking-widest">Time Complexity</span>
                     </div>
-                    <div className={`text-2xl font-black ${current.color}`}>{current.time}</div>
+                    <div className={`text-xl md:text-2xl font-black ${current.color}`}>{current.time}</div>
                 </div>
-                <div className="bg-background border border-border p-4 rounded-2xl">
+                <div className="bg-background border border-border p-3 md:p-4 rounded-xl md:rounded-2xl">
                     <div className="flex items-center gap-2 mb-2 text-muted-foreground">
                         <Maximize className="w-4 h-4" />
                         <span className="text-[10px] font-bold uppercase tracking-widest">Space Complexity</span>
                     </div>
-                    <div className="text-2xl font-black text-foreground">{current.space}</div>
+                    <div className="text-xl md:text-2xl font-black text-foreground">{current.space}</div>
                 </div>
             </div>
         </div>

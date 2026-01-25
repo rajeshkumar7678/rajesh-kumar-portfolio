@@ -46,13 +46,13 @@ const PasswordGenerator = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-background border border-border rounded-2xl p-4 flex items-center justify-between gap-4">
-        <span className="text-lg font-mono text-foreground truncate">{password}</span>
-        <div className="flex gap-2 shrink-0">
-          <Button size="icon" variant="ghost" onClick={generatePassword}>
+      <div className="bg-background border border-border rounded-2xl p-3 md:p-4 flex items-center justify-between gap-2 md:gap-4">
+        <span className="text-base md:text-lg font-mono text-foreground truncate">{password}</span>
+        <div className="flex gap-1 md:gap-2 shrink-0">
+          <Button size="icon" variant="ghost" className="w-8 h-8 md:w-10 md:h-10" onClick={generatePassword}>
             <RefreshCw className="w-4 h-4" />
           </Button>
-          <Button size="icon" variant="ghost" onClick={handleCopy}>
+          <Button size="icon" variant="ghost" className="w-8 h-8 md:w-10 md:h-10" onClick={handleCopy}>
             {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
           </Button>
         </div>
