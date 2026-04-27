@@ -9,12 +9,15 @@ import { ThemeProvider } from "next-themes";
 import { LazyMotion, domAnimation } from "framer-motion";
 
 const inter = Inter({ subsets: ["latin"] });
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://rajesh-kumar-portfolio.vercel.app/";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rajeshkumar.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Rajesh Kumar | Full Stack Web Developer Portfolio",
-    template: "%s | Rajesh Kumar"
+    template: "%s | Rajesh Kumar",
   },
   description:
     "Full Stack Web Developer Portfolio of Rajesh Kumar. Specializing in React, Next.js, Node.js, and the MERN stack. Explore my projects and professional experience.",
@@ -49,7 +52,7 @@ export const metadata: Metadata = {
     title: "Rajesh Kumar | Full Stack Web Developer",
     description:
       "Passionate about creating modern, scalable, and performant web applications with React, Next.js, and Node.js.",
-    url: "https://rajeshkumar.dev",
+    url: siteUrl,
     siteName: "Rajesh Kumar Portfolio",
     locale: "en_US",
     type: "website",
@@ -71,12 +74,8 @@ export const metadata: Metadata = {
     creator: "@rajeshkumar7678",
   },
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-    apple: [
-      { url: "/favicon.svg", sizes: "180x180", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/favicon.svg", sizes: "180x180", type: "image/svg+xml" }],
   },
   manifest: "/site.webmanifest",
 };
