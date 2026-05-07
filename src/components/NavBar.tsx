@@ -21,7 +21,7 @@ const Navbar = () => {
 
   const handleDownloadResume = () => {
     // Google Drive file ID
-    const fileId = "1MdltY69a3CFfmW8uX5odxQUE8jgPXc7z";
+    const fileId = "1BXjyzmMcHNIhM1rNLF0GvKAlj6vL5LvJ";
 
     // Option 1: Direct download link (works if file is publicly accessible)
     const directDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
