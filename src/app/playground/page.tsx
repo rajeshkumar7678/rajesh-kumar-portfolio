@@ -21,7 +21,8 @@ import {
   LayoutGrid,
   GitCommit,
   Zap,
-  ChevronDown
+  ChevronDown,
+  Sparkles
 } from "lucide-react";
 
 import {
@@ -43,6 +44,7 @@ import RegexTester from "@/components/playground/RegexTester";
 import ApiTester from "@/components/playground/ApiTester";
 import DevScratchpad from "@/components/playground/DevScratchpad";
 import HttpCheatSheet from "@/components/playground/HttpCheatSheet";
+import PollinationsImageGenerator from "@/components/playground/PollinationsImageGenerator";
 import PxToRem from "@/components/playground/PxToRem";
 import CommitMessageGenerator from "@/components/playground/CommitMessageGenerator";
 import ComplexityVisualizer from "@/components/playground/ComplexityVisualizer";
@@ -55,6 +57,7 @@ const PlaygroundPage = () => {
 
   const tools = useMemo(() => [
     { id: "palette", label: "Color Palette", icon: Palette, category: "design", component: ColorPaletteGenerator, desc: "Pick a color and generate harmonious shades." },
+    { id: "ai-image", label: "AI Image Gen", icon: Sparkles, category: "design", component: PollinationsImageGenerator, desc: "Generate free, high-quality images powered by Pollinations AI." },
     { id: "pxtorem", label: "PX to REM", icon: Settings, category: "dev", component: PxToRem, desc: "Quick unit conversion for responsive layouts." },
     { id: "json", label: "JSON Formatter", icon: Braces, category: "dev", component: JsonFormatter, desc: "Beautify or minify JSON with validation." },
     { id: "shadow", label: "Box Shadow", icon: Box, category: "design", component: BoxShadowGenerator, desc: "Interactive CSS box-shadow generator." },
