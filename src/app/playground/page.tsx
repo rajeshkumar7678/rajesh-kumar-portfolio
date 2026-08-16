@@ -22,7 +22,8 @@ import {
   GitCommit,
   Zap,
   ChevronDown,
-  Sparkles
+  Sparkles,
+  Volume2
 } from "lucide-react";
 
 import {
@@ -45,6 +46,7 @@ import ApiTester from "@/components/playground/ApiTester";
 import DevScratchpad from "@/components/playground/DevScratchpad";
 import HttpCheatSheet from "@/components/playground/HttpCheatSheet";
 import PollinationsImageGenerator from "@/components/playground/PollinationsImageGenerator";
+import TextToSpeechGenerator from "@/components/playground/TextToSpeechGenerator";
 import PxToRem from "@/components/playground/PxToRem";
 import CommitMessageGenerator from "@/components/playground/CommitMessageGenerator";
 import ComplexityVisualizer from "@/components/playground/ComplexityVisualizer";
@@ -57,7 +59,8 @@ const PlaygroundPage = () => {
 
   const tools = useMemo(() => [
     { id: "palette", label: "Color Palette", icon: Palette, category: "design", component: ColorPaletteGenerator, desc: "Pick a color and generate harmonious shades." },
-    { id: "ai-image", label: "AI Image Gen", icon: Sparkles, category: "design", component: PollinationsImageGenerator, desc: "Generate free, high-quality images powered by Pollinations AI." },
+    { id: "ai-image", label: "AI Image Gen", icon: Sparkles, category: "design", component: PollinationsImageGenerator, desc: "Generate free, high-quality images with style presets." },
+    { id: "tts", label: "Speech AI Reader", icon: Volume2, category: "dev", component: TextToSpeechGenerator, desc: "Native keyless text-to-speech voice synthesizer." },
     { id: "pxtorem", label: "PX to REM", icon: Settings, category: "dev", component: PxToRem, desc: "Quick unit conversion for responsive layouts." },
     { id: "json", label: "JSON Formatter", icon: Braces, category: "dev", component: JsonFormatter, desc: "Beautify or minify JSON with validation." },
     { id: "shadow", label: "Box Shadow", icon: Box, category: "design", component: BoxShadowGenerator, desc: "Interactive CSS box-shadow generator." },

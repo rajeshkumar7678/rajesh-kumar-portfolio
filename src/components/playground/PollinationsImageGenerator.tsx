@@ -14,7 +14,9 @@ import {
   Zap,
   Maximize2,
   X,
-  Info
+  Info,
+  Wand2,
+  Palette
 } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 
@@ -23,6 +25,7 @@ interface HistoryItem {
   url: string;
   model: string;
   aspect: string;
+  style: string;
   createdAt: number;
 }
 
@@ -40,10 +43,23 @@ const ASPECT_OPTIONS = [
   { value: "9:16", label: "Portrait (9:16 - 720x1280 Native HD)", width: 720, height: 1280 },
 ];
 
+const STYLE_OPTIONS = [
+  { id: "none", label: "Default / Original", suffix: "" },
+  { id: "photorealistic", label: "📸 Photorealistic", suffix: ", 8k resolution, ultra realistic, hyperdetailed, 35mm photograph, professional lighting" },
+  { id: "anime", label: "🎨 Anime & Manga", suffix: ", anime style, studio ghibli, makoto shinkai aesthetic, vibrant colors, detailed line art" },
+  { id: "cyberpunk", label: "🌆 Cyberpunk Neon", suffix: ", cyberpunk aesthetic, neon lights, futuristic city lights, cinematic volumetric lighting" },
+  { id: "3d-render", label: "🧸 3D Render", suffix: ", 3d render, pixar disney animation style, octane render, smooth lighting" },
+  { id: "isometric", label: "📐 Isometric 3D", suffix: ", isometric 3d view, low poly, miniature world, clean vector render, tilt-shift" },
+  { id: "pixel-art", label: "👾 16-Bit Pixel Art", suffix: ", 16-bit pixel art, retro video game style, pixelated, arcade aesthetic" },
+  { id: "oil-painting", label: "🖼️ Oil Painting", suffix: ", impasto oil painting, textured brush strokes, classic masterpiece canvas art" },
+  { id: "vector-art", label: "✏️ Minimalist Vector", suffix: ", flat vector illustration, minimalist design, clean geometry, graphic design art" },
+];
+
 const PollinationsImageGenerator = () => {
   const [prompt, setPrompt] = useState("");
   const [model, setModel] = useState(MODEL_OPTIONS[0].value);
   const [aspect, setAspect] = useState(ASPECT_OPTIONS[0].value);
+  const [style, setStyle] = useState(STYLE_OPTIONS[0].id);
   const [autoEnhance, setAutoEnhance] = useState(true);
   const [seed, setSeed] = useState<number>(() => Math.floor(Math.random() * 1000000));
   const [imageUrl, setImageUrl] = useState<string>("");
@@ -66,15 +82,17 @@ const PollinationsImageGenerator = () => {
     }
   }, []);
 
-  const buildImageUrl = (p: string, m: string, a: string, enh: boolean, s: number) => {
+  const buildImageUrl = (p: string, m: string, a: string, stId: string, enh: boolean, s: number) => {
     const aspectObj = ASPECT_OPTIONS.find((opt) => opt.value === a) || ASPECT_OPTIONS[0];
+    const selectedStyleObj = STYLE_OPTIONS.find((opt) => opt.id === stId) || STYLE_OPTIONS[0];
+    
     setCurrentResolution(`${aspectObj.width}x${aspectObj.height}`);
 
-    let expandedPrompt = p.trim();
+    let expandedPrompt = p.trim() + selectedStyleObj.suffix;
     if (enh) {
       const lower = expandedPrompt.toLowerCase();
       if (!lower.includes("8k") && !lower.includes("hyperrealistic") && !lower.includes("detailed")) {
-        expandedPrompt += ", 8k resolution, ultra detailed, hyperrealistic, sharp focus, master stroke";
+        expandedPrompt += ", 8k resolution, ultra detailed, sharp focus, master stroke";
       }
     }
 
@@ -88,7 +106,7 @@ const PollinationsImageGenerator = () => {
     const activeSeed = newSeed ?? Math.floor(Math.random() * 1000000);
     setSeed(activeSeed);
     
-    const url = buildImageUrl(prompt, model, aspect, autoEnhance, activeSeed);
+    const url = buildImageUrl(prompt, model, aspect, style, autoEnhance, activeSeed);
     setLoading(true);
     setImageUrl(url);
 
@@ -98,6 +116,7 @@ const PollinationsImageGenerator = () => {
       url,
       model,
       aspect,
+      style,
       createdAt: Date.now(),
     };
 
@@ -111,10 +130,6 @@ const PollinationsImageGenerator = () => {
       }
       return updated;
     });
-  };
-
-  const handleRegenerate = () => {
-    handleGenerate();
   };
 
   const handleDownload = async () => {
@@ -146,6 +161,7 @@ const PollinationsImageGenerator = () => {
     setPrompt(item.prompt);
     setModel(item.model || MODEL_OPTIONS[0].value);
     setAspect(item.aspect || ASPECT_OPTIONS[0].value);
+    setStyle(item.style || STYLE_OPTIONS[0].id);
     setImageUrl(item.url);
     setImageError(false);
   };
@@ -158,7 +174,7 @@ const PollinationsImageGenerator = () => {
           <div className="relative flex-1">
             <input
               type="text"
-              placeholder="Describe the image in detail (e.g. A futuristic neon city street in rain, 8k resolution)..."
+              placeholder="Describe the image in detail (e.g. A futuristic neon city street in rain)..."
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
@@ -178,6 +194,30 @@ const PollinationsImageGenerator = () => {
             )}
             {loading ? "Generating..." : "Generate HD"}
           </Button>
+        </div>
+
+        {/* Style Presets Chips */}
+        <div>
+          <label className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-wider block mb-2 flex items-center gap-1.5">
+            <Wand2 className="w-3.5 h-3.5 text-primary" />
+            Art Style Preset
+          </label>
+          <div className="flex flex-wrap gap-1.5">
+            {STYLE_OPTIONS.map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => setStyle(st.id)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                  style === st.id
+                    ? "bg-primary text-primary-foreground shadow-md"
+                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Model & Aspect Selectors */}
@@ -217,7 +257,7 @@ const PollinationsImageGenerator = () => {
           </div>
         </div>
 
-        {/* AI Detail Enhancer Toggle & Explanation */}
+        {/* AI Detail Enhancer Toggle */}
         <div className="flex items-center justify-between pt-2 border-t border-border/40 px-1">
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-amber-400" />
@@ -330,7 +370,7 @@ const PollinationsImageGenerator = () => {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={handleRegenerate}
+                  onClick={() => handleGenerate()}
                   disabled={loading}
                   className="rounded-xl gap-2 text-xs md:text-sm font-semibold"
                 >
@@ -369,7 +409,7 @@ const PollinationsImageGenerator = () => {
       <div className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50 text-xs text-muted-foreground">
         <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
         <p>
-          <span className="font-bold text-foreground">Resolution Note:</span> Pollinations AI (Free API) generates images up to <span className="font-mono text-foreground font-bold">1280x720</span> (Landscape) and <span className="font-mono text-foreground font-bold">1024x1024</span> (Square). When viewing images at 200%+ zoom in external apps, pixels stretch beyond native resolution. Use the <span className="font-bold text-foreground">Full Screen Lightbox</span> (click image above) for optimal browser viewing!
+          <span className="font-bold text-foreground">100% Free & Keyless:</span> Powered by Pollinations AI free tier up to <span className="font-mono text-foreground font-bold">1280x720</span> (Landscape) and <span className="font-mono text-foreground font-bold">1024x1024</span> (Square).
         </p>
       </div>
 
